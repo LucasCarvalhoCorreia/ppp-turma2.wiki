@@ -200,6 +200,20 @@ Esta página descreve casos de teste detalhados (objetivo, pré-condições, pas
 
 ---
 
+## CT-Hor-03 — Registrar horário com papel inválido (negativo)
+- Objetivo: garantir que apenas usuários com papel `cabeleireiro` possam registrar horários disponíveis.
+- Pré-condição: usuário autenticado com papel diferente de `cabeleireiro` (ex.: `cliente`).
+- Passos:
+	1. Autenticar como cliente e obter token.
+	2. Fazer POST /cabeleireiros/horarios com header Authorization: Bearer <token-cliente> e body { dataHora }.
+- Saída esperada:
+	- Status: 403
+	- Body: { erro: 'Acesso negado: papel insuficiente' } (ou mensagem equivalente de autorização)
+- Pós-condição: nenhum horário novo deve ser adicionado a `db.horariosDisponiveis`.
+- Prioridade: Alta — Severidade: Alta
+
+---
+
 ## CT-Comp-01 — Agendar compromisso (happy path)
 - Objetivo: cliente agenda serviço em horário disponível.
 - Pré-condição: cliente autenticado; horário previamente registrado por cabeleireiro; serviço válido.
