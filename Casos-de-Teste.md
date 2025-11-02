@@ -214,8 +214,3 @@ Esta página descreve casos de teste detalhados (objetivo, pré-condições, pas
 - Saída esperada: 401
 
 ---
-
-## Observações finais
-- Cada caso acima deve ser implementado como teste automatizado (Jest + Supertest). Use `db.reset()` no `beforeEach` para recomeçar o estado.
-- Para testes de integração, exporte `app` (já presente em `src/app.js`) e use `request(app)`.
-
