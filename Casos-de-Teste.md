@@ -79,6 +79,48 @@ Esta página descreve casos de teste detalhados (objetivo, pré-condições, pas
 
 ---
 
+## CT-Serv-07 — Obter serviço por ID (happy path)
+- Objetivo: validar que é possível recuperar os dados de um serviço existente por seu `id`.
+- Pré-condição: existe pelo menos um serviço cadastrado em `db.servicos` (ex.: criado via seed ou teste anterior).
+- Passos:
+	1. Fazer GET /servicos/{id} usando o `id` de um serviço existente.
+	2. Verificar status e corpo da resposta.
+- Entrada (ex): GET /servicos/<<id-existente>>
+- Saída esperada:
+	- Status: 200
+	- Body: objeto Serviço com campos { id, nome, duracao, preco, categoria, descricao }
+	- Os valores retornados devem coincidir com os armazenados em `db.servicos` para o id consultado.
+- Pós-condição: nenhuma alteração no estado do sistema.
+- Prioridade: Alta — Severidade: Alta
+
+---
+
+## CT-Serv-08 — Obter serviço por ID inexistente (negativo)
+- Objetivo: garantir que solicitar um `id` inexistente retorne erro adequado.
+- Pré-condição: o `id` consultado não existe em `db.servicos`.
+- Passos:
+	1. Fazer GET /servicos/{id} com um UUID válido mas que não seja de nenhum serviço cadastrado.
+- Saída esperada:
+	- Status: 404
+	- Body: { erro: 'Serviço não encontrado' } (ou mensagem similar conforme implementação)
+- Pós-condição: nenhuma alteração no estado do sistema.
+- Prioridade: Média — Severidade: Média
+
+---
+
+## CT-Serv-09 — Obter serviço com ID malformado (negativo)
+- Objetivo: garantir que IDs malformados sejam tratados como requisições inválidas.
+- Pré-condição: nenhum requisito adicional.
+- Passos:
+	1. Fazer GET /servicos/{id} com um id que não seja um UUID válido (ex.: "abc123").
+- Saída esperada:
+	- Status: 400
+	- Body: { erro: 'ID inválido' } (ou mensagem de validação apropriada)
+- Observação: se a implementação atual não valida formato, o servidor pode retornar 404 — aceitar esse comportamento como alternativa, mas preferir validação explícita.
+- Prioridade: Baixa — Severidade: Baixa
+
+---
+
 ## CT-Serv-02 — Criar serviço (cabeleireiro) — happy path
 - Objetivo: cabeleireiro cria um serviço.
 - Pré-condição: cabeleireiro cadastrado e autenticado (token válido).
